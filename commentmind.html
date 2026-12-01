@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CommentMind AI</title>
+<style>
+:root{--bg:#f1f6f8;--card:#fff;--tx:#14232b;--mut:#62767f;--bd:#dce7ec;--ac:#0d8f86;--ac2:#e0f5f3;--g:linear-gradient(135deg,#14b8a6,#3b82f6);--sh:0 6px 22px rgba(20,80,100,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1519;--card:#14222a;--tx:#e9f3f6;--mut:#8fa7b1;--bd:#223640;--ac:#2dd4bf;--ac2:#12332f;--sh:0 6px 22px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0c1519;--card:#14222a;--tx:#e9f3f6;--mut:#8fa7b1;--bd:#223640;--ac:#2dd4bf;--ac2:#12332f;--sh:0 6px 22px rgba(0,0,0,.4)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7;background-image:radial-gradient(circle at 95% 0,rgba(20,184,166,.16),transparent 36%),radial-gradient(circle at 0 40%,rgba(59,130,246,.12),transparent 34%);background-repeat:no-repeat}
+main{max-width:800px;margin:0 auto;padding:14px}
+.hero{background:var(--g);color:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--sh)}
+.hero h1{margin:0;font-size:22px}.hero p{margin:0;font-size:13px;opacity:.92}
+.bd{display:inline-block;margin-top:6px;font-size:12px;padding:2px 11px;border-radius:99px;background:rgba(255,255,255,.95);color:#0b6e68;font-weight:700}
+.ctl{display:flex;gap:8px;flex:none}.lg{width:auto;border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:12px;height:40px;padding:0 8px;font:inherit;font-size:14px;cursor:pointer}.lg option{color:#14232b}
+.tg{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:16px;margin:14px 0;box-shadow:var(--sh)}
+.tab{flex:1;white-space:nowrap;border:0;background:transparent;color:var(--mut);padding:9px 12px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--g);color:#fff}
+.pn{display:none}.pn.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);animation:up .4s both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.h{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:700;margin-bottom:10px}
+.h i{width:34px;height:34px;border-radius:11px;background:var(--ac2);display:grid;place-items:center;font-style:normal;font-size:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);outline:0}textarea{min-height:170px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:var(--g)}
+.btn.gh{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.55;cursor:wait}
+.st{font-size:13px;color:var(--mut);margin-top:8px}
+.load{height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--ac),transparent);background-size:200% 100%;animation:sh 1.1s linear infinite;margin-top:10px}
+@keyframes sh{to{background-position:-200% 0}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--bg);border-radius:14px;padding:12px;text-align:center}.k b{display:block;font-size:22px;color:var(--ac)}.k span{font-size:12px;color:var(--mut)}
+.grid{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
+.donut::after{content:"";position:absolute;inset:27px;border-radius:50%;background:var(--card)}
+.donut b{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:24px;text-align:center;line-height:1.2}
+.donut small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.legend{flex:1;min-width:230px}
+.lr{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}.lr .n{width:108px}
+.bar{flex:1;height:9px;background:var(--ac2);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.lr .p{width:38px;color:var(--mut);text-align:end}
+.sent{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:8px 0;background:var(--ac2)}
+.chip{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:99px;padding:2px 12px;font-size:13px;margin:3px 0 3px 6px;border:0;font-family:inherit;cursor:default}
+button.chip{cursor:pointer}.chip.on{background:var(--ac);color:#fff}
+.rep{white-space:pre-wrap;font-size:14.5px;background:var(--bg);border-radius:12px;padding:12px;border-inline-start:4px solid var(--ac)}
+.c{border-top:1px dashed var(--bd);padding:9px 0;font-size:14px}.c:first-child{border:0}
+.tag{display:inline-block;font-size:11px;padding:1px 9px;border-radius:99px;color:#fff;margin-inline-start:6px}
+.sc{display:inline-block;width:60px;height:5px;border-radius:4px;background:var(--ac2);margin-inline-start:8px;vertical-align:middle;overflow:hidden}.sc i{display:block;height:100%;background:var(--g)}
+.env{background:var(--ac2);color:var(--ac);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:6px}
+.empty{text-align:center;color:var(--mut);padding:26px 8px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin:16px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><div><h1>🧠 CommentMind AI</h1><p>افهم جمهورك من تعليقاته</p><span class="bd" id="badge">…</span></div><div class="ctl"><select class="lg" id="lang" onchange="setLang(this.value)" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select><button class="tg" onclick="theme()" title="الوضع الفاتح/الداكن">🌓</button></div></div>
+<div class="tabs" id="tabs">
+<button class="tab on" data-t="in">🎬 الإدخال</button><button class="tab" data-t="st">📊 الإحصائيات</button><button class="tab" data-t="rp">📝 التقرير</button><button class="tab" data-t="qa">💬 اسأل</button><button class="tab" data-t="cm">🗂️ التعليقات</button>
+</div>
+
+<section class="pn on" id="p-in"><div class="card" id="warn" hidden style="border-color:#e0900c">⚠️ <b>الذكاء الاصطناعي غير متاح في هذه الصفحة.</b> للتحليل الذكي افتح الصفحة من رابط claude.ai ووافق على الإذن عند طلبه: <a href="https://claude.ai/artifact/UjyjeY4RW9VYxSuPjLh2gz" target="_blank" style="color:var(--ac)">فتح الصفحة الذكية</a></div><div class="card">
+<div class="h"><i>🎬</i>الفيديو والتعليقات</div>
+<div class="env" id="env" hidden></div>
+<label>رابط فيديو يوتيوب (الجلب التلقائي يعمل عند تشغيل server.js على جهازك)</label>
+<input id="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
+<div class="row"><button class="btn gh" onclick="fetchVideo()">📥 جلب العنوان والوصف والتعليقات</button></div>
+<label>عنوان الفيديو</label><input id="vtitle" value="مراجعة Forza Horizon 5: هل هي أفضل لعبة سباق؟">
+<label>وصف الفيديو (يقرؤه الذكاء الاصطناعي ليفهم الموضوع وهدفك)</label>
+<textarea id="vdesc" style="min-height:90px">في هذا الفيديو أراجع لعبة فورزا هورايزن 5 وأقيّم الجرافيك والموسيقى والتحكم. اكتبوا لي في التعليقات أي لعبة سباق تريدون مني أن أجربها في الفيديو القادم، وقولوا لي رأيكم في المونتاج.</textarea>
+<label>موضوع الفيديو (يملؤه الذكاء الاصطناعي تلقائيًا، ويمكنك تعديله)</label><input id="topic" placeholder="سيُستخرج من العنوان والوصف">
+<label>سؤالك للجمهور (اختياري، يكتشفه الذكاء الاصطناعي من الوصف)</label><input id="ask" placeholder="مثال: أي لعبة تريدون مني تجربتها بعدها؟">
+<label>التعليقات (تعليق في كل سطر)</label>
+<textarea id="cm">فيديو رائع شكرا لك
+ممتاز جدا أحببت المراجعة
+الموسيقى مزعجة وصوتها عالي
+الفيديو جميل لكن المونتاج يحتاج تحسين
+أقترح تجربة لعبة فورزا القادمة
+ياريت تراجع لعبة جران توريزمو
+هل اللعبة متوفرة على الجوال؟
+كيف أحمّل اللعبة؟
+اشترك بقناتي www.spam.com
+تابعني واربح مجانا
+الفيديو طويل وممل
+الموسيقى سيئة جدا
+اقترح لعبة فورزا هورايزن
+ما أحلى الطقس اليوم
+تحفة ما شاء الله
+الجرافيك ضعيف لكن اللعبة ممتعة</textarea>
+<label>عدد التعليقات للتحليل الذكي</label><select id="lim"><option value="200">أول 200 تعليق (الأسرع)</option><option value="500">أول 500 تعليق</option><option value="1000">أول 1000 تعليق</option><option value="0" selected>الكل بلا حد (يستغرق وقتًا أطول)</option></select>
+<div class="row"><button class="btn" id="bAI" onclick="runAI()">✨ حلّل بالذكاء الاصطناعي</button><button class="btn" id="bPaste" onclick="pasteRun()">📥 لصق من الحافظة وتحليل</button><button class="btn gh" onclick="quick()">⚡ تحليل سريع</button><button class="btn gh" onclick="copyC()">📋 نسخ الكل</button><button class="btn gh" id="bStop" onclick="ctl&&ctl.abort()" hidden>⏹ إيقاف</button></div>
+<div class="load" id="load" hidden></div><div class="st" id="st"></div>
+</div></section>
+
+<section class="pn" id="p-st"><div class="empty">حلّل التعليقات أولًا من تبويب «الإدخال».</div><div class="res" hidden>
+<div class="card" id="vc" hidden><div class="h"><i>🎬</i>فهم الفيديو (Video AI)</div><div id="vcb"></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="card"><div class="h"><i>🍩</i>توزيع التعليقات</div><div class="grid"><div class="donut" id="donut"><b id="tot"></b></div><div class="legend" id="leg"></div></div></div>
+<div class="card"><div class="h"><i>🌡️</i>مزاج الجمهور</div><div class="sent" id="sent"></div><div class="st" id="senttx"></div></div>
+<div class="card"><div class="h"><i>🔥</i>المواضيع الأكثر ذكرًا</div><div id="themes"></div></div>
+</div></section>
+
+<section class="pn" id="p-rp"><div class="empty">لا يوجد تقرير بعد.</div><div class="res" hidden><div class="card"><div class="h"><i>📝</i>التقرير</div><div class="rep" id="rep"></div></div></div></section>
+
+<section class="pn" id="p-qa"><div class="empty">حلّل التعليقات أولًا ثم اسأل.</div><div class="res" hidden><div class="card"><div class="h"><i>💬</i>اسأل عن تعليقاتك</div>
+<input id="q" placeholder="مثال: هل اشتكى أحد من الموسيقى؟" onkeydown="if(event.key==='Enter')askQ()">
+<div class="row"><button class="btn" onclick="askQ()">اسأل</button></div>
+<div class="rep" id="ans" style="margin-top:10px" hidden></div></div></div></section>
+
+<section class="pn" id="p-cm"><div class="empty">لا توجد تعليقات محلَّلة بعد.</div><div class="res" hidden><div class="card"><div class="h"><i>🗂️</i>كل التعليقات</div>
+<input id="sq" placeholder="ابحث في التعليقات…" oninput="list()"><div id="fl" style="margin-top:8px"></div><div id="top" style="margin-top:6px"></div></div></div></section>
+<p class="note">للتحليل بالذكاء الاصطناعي افتح الصفحة من رابط claude.ai، وستُطلب موافقتك مرة واحدة.</p>
+</main>
+<script>var TR=[["افهم جمهورك من تعليقاته", "Understand your audience through its comments", "Comprenez votre public grâce à ses commentaires"], ["الوضع الفاتح/الداكن", "Light/Dark mode", "Mode clair/sombre"], ["🎬 الإدخال", "🎬 Input", "🎬 Saisie"], ["📊 الإحصائيات", "📊 Statistics", "📊 Statistiques"], ["📝 التقرير", "📝 Report", "📝 Rapport"], ["💬 اسأل", "💬 Ask", "💬 Questions"], ["🗂️ التعليقات", "🗂️ Comments", "🗂️ Commentaires"], ["الفيديو والتعليقات", "Video & comments", "Vidéo et commentaires"], ["رابط فيديو يوتيوب (الجلب التلقائي يعمل عند تشغيل server.js على جهازك)", "YouTube video link (auto-fetch works when server.js runs on your computer)", "Lien de la vidéo YouTube (la récupération auto fonctionne quand server.js tourne sur votre ordinateur)"], ["عنوان الفيديو", "Video title", "Titre de la vidéo"], ["وصف الفيديو (يقرؤه الذكاء الاصطناعي ليفهم الموضوع وهدفك)", "Video description (the AI reads it to understand the topic and your goal)", "Description de la vidéo (l’IA la lit pour comprendre le sujet et votre objectif)"], ["موضوع الفيديو (يملؤه الذكاء الاصطناعي تلقائيًا، ويمكنك تعديله)", "Video topic (filled by the AI automatically; you can edit it)", "Sujet de la vidéo (rempli par l’IA, modifiable)"], ["سؤالك للجمهور (اختياري، يكتشفه الذكاء الاصطناعي من الوصف)", "Your question to the audience (optional; the AI detects it from the description)", "Votre question au public (facultatif ; l’IA la détecte dans la description)"], ["التعليقات (تعليق في كل سطر)", "Comments (one per line)", "Commentaires (un par ligne)"], ["عدد التعليقات للتحليل الذكي", "Comments to analyze with AI", "Commentaires à analyser par l’IA"], ["أول 200 تعليق (الأسرع)", "First 200 comments (fastest)", "200 premiers commentaires (le plus rapide)"], ["أول 500 تعليق", "First 500 comments", "500 premiers commentaires"], ["أول 1000 تعليق", "First 1000 comments", "1000 premiers commentaires"], ["الكل بلا حد (يستغرق وقتًا أطول)", "All, no limit (takes longer)", "Tous, sans limite (plus long)"], ["📥 جلب العنوان والوصف والتعليقات", "📥 Fetch title, description & comments", "📥 Récupérer titre, description et commentaires"], ["✨ حلّل بالذكاء الاصطناعي", "✨ Analyze with AI", "✨ Analyser avec l’IA"], ["📥 لصق من الحافظة وتحليل", "📥 Paste & analyze", "📥 Coller et analyser"], ["⚡ تحليل سريع", "⚡ Quick analysis", "⚡ Analyse rapide"], ["📋 نسخ الكل", "📋 Copy all", "📋 Tout copier"], ["⏹ إيقاف", "⏹ Stop", "⏹ Arrêter"], ["سيُستخرج من العنوان والوصف", "Will be extracted from the title and description", "Sera extrait du titre et de la description"], ["مثال: أي لعبة تريدون مني تجربتها بعدها؟", "Example: which game should I try next?", "Exemple : quel jeu dois-je essayer ensuite ?"], ["مثال: هل اشتكى أحد من الموسيقى؟", "Example: did anyone complain about the music?", "Exemple : quelqu’un s’est-il plaint de la musique ?"], ["ابحث في التعليقات…", "Search comments…", "Rechercher dans les commentaires…"], ["حلّل التعليقات أولًا من تبويب «الإدخال».", "Analyze the comments first from the “Input” tab.", "Analysez d’abord les commentaires depuis l’onglet « Saisie »."], ["لا يوجد تقرير بعد.", "No report yet.", "Pas encore de rapport."], ["حلّل التعليقات أولًا ثم اسأل.", "Analyze the comments first, then ask.", "Analysez d’abord les commentaires, puis posez vos questions."], ["لا توجد تعليقات محلَّلة بعد.", "No analyzed comments yet.", "Aucun commentaire analysé pour l’instant."], ["فهم الفيديو (Video AI)", "Video understanding (Video AI)", "Compréhension de la vidéo (Video AI)"], ["توزيع التعليقات", "Comment breakdown", "Répartition des commentaires"], ["مزاج الجمهور", "Audience mood", "Humeur du public"], ["المواضيع الأكثر ذكرًا", "Most mentioned topics", "Sujets les plus cités"], ["التقرير", "Report", "Rapport"], ["اسأل عن تعليقاتك", "Ask about your comments", "Posez des questions sur vos commentaires"], ["كل التعليقات", "All comments", "Tous les commentaires"], ["اسأل", "Ask", "Demander"], ["للتحليل بالذكاء الاصطناعي افتح الصفحة من رابط claude.ai، وستُطلب موافقتك مرة واحدة.", "For AI analysis open the page from the claude.ai link; your permission is requested once.", "Pour l’analyse par IA, ouvrez la page depuis le lien claude.ai ; votre autorisation est demandée une fois."], ["إيجابي", "Positive", "Positif"], ["سلبي", "Negative", "Négatif"], ["اقتراح", "Suggestion", "Suggestion"], ["سؤال", "Question", "Question"], ["نقد بنّاء", "Constructive", "Constructif"], ["خارج الموضوع", "Off-topic", "Hors sujet"], ["سبام", "Spam", "Spam"], ["💻 نسخة محلية: جلب التعليقات", "💻 Local version: fetch comments", "💻 Version locale : récupération des commentaires"], ["✨ الذكاء الاصطناعي جاهز", "✨ AI ready", "✨ IA prête"], ["⚡ الذكاء الاصطناعي غير متاح هنا", "⚡ AI not available here", "⚡ IA non disponible ici"], ["… جارٍ تجهيز الذكاء الاصطناعي", "… Preparing AI", "… Préparation de l’IA"], ["أنت في النسخة المحلية: تجلب العنوان والوصف والتعليقات فقط. التحليل بالذكاء الاصطناعي يعمل داخل صفحة claude.ai، فزر ✨ ينسخ لك كل شيء ويفتحها، وهناك تضغط «📥 لصق من الحافظة وتحليل».", "You are in the local version: it only fetches the title, description and comments. AI analysis runs inside the claude.ai page, so the ✨ button copies everything and opens it; there, press “📥 Paste & analyze”.", "Vous êtes dans la version locale : elle récupère seulement le titre, la description et les commentaires. L’analyse par IA fonctionne dans la page claude.ai : le bouton ✨ copie tout et l’ouvre, puis cliquez sur « 📥 Coller et analyser »."], ["تعليق", "comments", "commentaires"], ["متعلق بالفيديو", "on-topic", "liés à la vidéo"], ["متوسط الفائدة", "avg. usefulness", "utilité moyenne"], ["أكثر موضوع", "top topic", "sujet principal"], ["إيجابي ", "positive ", "positif "], ["محايد ", "neutral ", "neutre "], ["سلبي ", "negative ", "négatif "], ["لا توجد مشاعر كافية للقياس", "Not enough sentiment to measure", "Pas assez de sentiments à mesurer"], ["لم تُكتشف مواضيع.", "No topics detected.", "Aucun sujet détecté."], ["الكل (", "All (", "Tout ("], ["الفائدة ", "Usefulness ", "Utilité "], ["، ", ", ", ", "], ["لا نتائج.", "No results.", "Aucun résultat."], ["من أصل ", "Out of ", "Sur "], [" تعليق: ", " comments: ", " commentaires : "], [" متعلقة بالفيديو، و", " relate to the video, ", " concernent la vidéo, "], [" سبام، و", " are spam and ", " sont du spam et "], [" خارج الموضوع.", " are off-topic.", " sont hors sujet."], ["الاقتراحات: ", "Suggestions: ", "Suggestions : "], [" | الأسئلة: ", " | Questions: ", " | Questions : "], [" | النقد البنّاء: ", " | Constructive criticism: ", " | Critiques constructives : "], ["أكثر موضوع ذُكر: «", "Most mentioned topic: «", "Sujet le plus cité : «"], [" تعليق).", " comments).", " commentaires)."], ["(تقرير تقريبي مبني على قواعد بسيطة. للتقرير الذكي استخدم زر ✨ من صفحة claude.ai.)", "(Approximate report based on simple rules. For the smart report use ✨ on the claude.ai page.)", "(Rapport approximatif basé sur des règles simples. Pour le rapport intelligent, utilisez ✨ sur la page claude.ai.)"], ["أضف تعليقات أولًا.", "Add some comments first.", "Ajoutez d’abord des commentaires."], ["تم التحليل السريع (تقريبي).", "Quick analysis done (approximate).", "Analyse rapide terminée (approximative)."], ["الموضوع:", "Topic:", "Sujet :"], ["هدف المبدع:", "Creator goal:", "Objectif du créateur :"], ["أسئلته للجمهور:", "Questions to the audience:", "Questions au public :"], ["الذكاء الاصطناعي غير متاح في هذه الصفحة، فأجريت تحليلًا سريعًا. افتحها من رابط claude.ai (داخل الموقع) ليعمل.", "AI is not available on this page, so I ran a quick analysis. Open it from the claude.ai link (inside the site) for AI to work.", "L’IA n’est pas disponible sur cette page ; j’ai donc lancé une analyse rapide. Ouvrez-la depuis le lien claude.ai (sur le site) pour activer l’IA."], ["1/3 الذكاء الاصطناعي يفهم الفيديو من العنوان والوصف…", "1/3 AI is understanding the video from its title and description…", "1/3 L’IA analyse la vidéo à partir du titre et de la description…"], ["2/3 تحليل ", "2/3 Analyzing ", "2/3 Analyse de "], [" تعليق بالذكاء الاصطناعي…", " comments with AI…", " commentaires par l’IA…"], ["2/3 حُلّل ", "2/3 Analyzed ", "2/3 Analysés : "], [" من ", " of ", " sur "], ["يكتب الذكاء الاصطناعي التقرير…", "AI is writing the report…", "L’IA rédige le rapport…"], ["3/3 يكتب الذكاء الاصطناعي التقرير…", "3/3 AI is writing the report…", "3/3 L’IA rédige le rapport…"], ["تم التحليل بالذكاء الاصطناعي ✨", "AI analysis complete ✨", "Analyse IA terminée ✨"], [" (صُنّف ", " (", " ("], [" تعليق بالقواعد لأن رد الذكاء الاصطناعي كان ناقصًا)", " comments classified by rules because the AI reply was incomplete)", " commentaires classés par règles car la réponse de l’IA était incomplète)"], [" (حُلّل أول ", " (first ", " (les "], [" تعليق)", " comments analyzed)", " premiers commentaires analysés)"], ["تم الإيقاف. حُلّل ", "Stopped. AI analyzed ", "Arrêté. L’IA a analysé "], [" تعليق بالذكاء الاصطناعي والباقي بالقواعد.", " comments; the rest by rules.", " commentaires ; le reste par règles."], ["تم إيقاف كتابة التقرير.", "Report writing stopped.", "Rédaction du rapport interrompue."], ["تعذّر إكمال التقرير الذكي (", "Could not complete the AI report (", "Impossible de terminer le rapport IA ("], ["). التصنيف تمّ بالذكاء الاصطناعي.", "). Classification was done by AI.", "). La classification a été faite par l’IA."], ["تم الإيقاف، وأجريت تحليلًا سريعًا.", "Stopped; I ran a quick analysis.", "Arrêté ; analyse rapide effectuée."], ["لم تمنح الإذن للذكاء الاصطناعي، فأجريت تحليلًا سريعًا.", "AI permission was not granted, so I ran a quick analysis.", "Autorisation IA refusée ; analyse rapide effectuée."], ["طلبات كثيرة، انتظر قليلًا ثم أعد المحاولة. أجريت تحليلًا سريعًا الآن.", "Too many requests; wait a moment and retry. I ran a quick analysis for now.", "Trop de requêtes ; patientez puis réessayez. Analyse rapide effectuée pour l’instant."], ["تعذّر التحليل الذكي (", "AI analysis failed (", "Échec de l’analyse IA ("], ["خطأ", "error", "erreur"], [")، فأجريت تحليلًا سريعًا.", "), so I ran a quick analysis.", "), analyse rapide effectuée."], ["وجدت ", "Found ", "J’ai trouvé "], [" تعليقًا ذا صلة:", " relevant comments:", " commentaires pertinents :"], ["لا توجد تعليقات تجيب عن هذا السؤال.", "No comments answer this question.", "Aucun commentaire ne répond à cette question."], ["نسختُ العنوان والوصف والتعليقات. في صفحة claude.ai التي فُتحت اضغط «📥 لصق من الحافظة وتحليل».", "Copied the title, description and comments. On the claude.ai page that opened, press “📥 Paste & analyze”.", "Titre, description et commentaires copiés. Sur la page claude.ai ouverte, cliquez sur « 📥 Coller et analyser »."], ["تم نسخ العنوان والوصف والتعليقات.", "Title, description and comments copied.", "Titre, description et commentaires copiés."], ["تعذّر النسخ تلقائيًا. حدّد التعليقات وانسخها يدويًا.", "Auto-copy failed. Select the comments and copy them manually.", "Copie automatique impossible. Sélectionnez les commentaires et copiez-les manuellement."], ["لم أجد بيانات منسوخة من النسخة المحلية. انسخها من localhost بزر ✨ أو الصق التعليقات في الخانة.", "No copied data from the local version found. Copy it from localhost with ✨ or paste the comments in the box.", "Aucune donnée copiée depuis la version locale. Copiez-la depuis localhost avec ✨ ou collez les commentaires dans la zone."], ["تعذّر قراءة الحافظة تلقائيًا. اضغط داخل خانة التعليقات ثم Ctrl+V، ثم ✨.", "Could not read the clipboard automatically. Click in the comments box, press Ctrl+V, then ✨.", "Lecture du presse-papiers impossible. Cliquez dans la zone des commentaires, Ctrl+V, puis ✨."], ["تم استيراد العنوان والوصف والتعليقات. اضغط ✨ للتحليل.", "Title, description and comments imported. Press ✨ to analyze.", "Titre, description et commentaires importés. Cliquez sur ✨ pour analyser."], ["رابط يوتيوب غير صالح.", "Invalid YouTube link.", "Lien YouTube invalide."], ["جارٍ جلب الفيديو والتعليقات…", "Fetching the video and comments…", "Récupération de la vidéo et des commentaires…"], ["تم جلب ", "Fetched ", "Récupéré : "], [" تعليق", " comments", " commentaires"], [" (تحليل سريع). انسخها بالزر وحلّلها بالذكاء الاصطناعي من claude.ai.", " (quick analysis). Copy them with the button and analyze with AI from claude.ai.", " (analyse rapide). Copiez-les avec le bouton et analysez-les avec l’IA depuis claude.ai."], ["خطأ من الخادم: ", "Server error: ", "Erreur du serveur : "], ["الجلب التلقائي يعمل فقط عند تشغيل server.js على جهازك (localhost:3000). هنا الصق التعليقات يدويًا.", "Automatic fetching only works when server.js runs on your computer (localhost:3000). Here, paste the comments manually.", "La récupération automatique ne fonctionne que si server.js tourne sur votre ordinateur (localhost:3000). Ici, collez les commentaires à la main."], [" ث)", " s)", " s)"], ["1) ملخص عام 2) الجواب عن سؤالك للجمهور", "1) General summary 2) Answer to your question to the audience", "1) Résumé général 2) Réponse à votre question au public"], ["3) أبرز الإيجابيات 4) أبرز الانتقادات 5) ماذا تحسّن في الفيديو القادم 6) لماذا وصلت لهذه النتائج", "3) Main positives 4) Main criticisms 5) What to improve in the next video 6) Why these results", "3) Points positifs 4) Critiques principales 5) À améliorer dans la prochaine vidéo 6) Pourquoi ces résultats"], ["الذكاء الاصطناعي غير متاح في هذه الصفحة.", "AI is not available on this page.", "L’IA n’est pas disponible sur cette page."], ["للتحليل الذكي افتح الصفحة من رابط claude.ai ووافق على الإذن عند طلبه:", "For smart analysis open the page from the claude.ai link and grant permission when asked:", "Pour l’analyse intelligente, ouvrez la page depuis le lien claude.ai et accordez l’autorisation demandée :"], ["فتح الصفحة الذكية", "Open the AI page", "Ouvrir la page IA"]];
+var LANGS=['ar','en','fr'],LG=0,AR2I={},CATAR={};TR.forEach(function(r,i){AR2I[r[0]]=i});
+function t(i){var r=TR[i];return r?(r[LG]!=null?r[LG]:r[0]):''}
+function LN(){return['Arabic','English','French'][LG]}
+
+var CATS={positive:['إيجابي','😍','#22a06b'],negative:['سلبي','😠','#e5484d'],suggestion:['اقتراح','💡','#e0900c'],question:['سؤال','❓','#3e8bff'],constructive:['نقد بنّاء','🛠️','#8e5cf7'],off:['خارج الموضوع','🌀','#8b8b85'],spam:['سبام','🚫','#c2410c']};
+var KEYS=Object.keys(CATS),SC={constructive:90,suggestion:80,question:70,negative:55,positive:35,off:10,spam:0};
+var THEMES=['الموسيقى','الصوت','المونتاج','الجرافيك','الطول','اللعبة'];
+var AI_URL='https://claude.ai/artifact/UjyjeY4RW9VYxSuPjLh2gz',LOCAL=/^(localhost|127\.|\[::1\])/.test(location.hostname);
+var data=[],sample=null,ready=false,flt='all',vc=null,ctl=null,tick=null,BATCH=60;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').toLowerCase()}
+function has(t,l){return l.some(function(w){return t.indexOf(w)>-1})}
+function unbundle(){var v=$('cm').value;if(v.indexOf('#TITLE:')!==0)return;var a=v.split('\n'),t=a.shift().slice(7).trim(),d=a[0]&&a[0].indexOf('#DESC:')===0?a.shift().slice(6).trim():'';if(a[0]&&a[0].trim()==='#COMMENTS')a.shift();$('vtitle').value=t;$('vdesc').value=d;$('cm').value=a.join('\n')}
+$('cm').addEventListener('paste',function(){setTimeout(unbundle,60)});
+function lines(){return $('cm').value.split('\n').map(function(s){return s.trim()}).filter(Boolean)}
+function st(m,busy){clearInterval(tick);var t0=Date.now();$('st').textContent=m||'';$('load').hidden=!busy;$('bAI').disabled=!!busy;$('bStop').hidden=!(busy&&ctl);if(busy)tick=setInterval(function(){$('st').textContent=m+' ('+Math.round((Date.now()-t0)/1000)+''+t(123)+''},1000)}
+function badge(){$('badge').textContent=LOCAL?''+t(49)+'':sample?''+t(50)+'':ready?''+t(51)+'':''+t(52)+'';$('bPaste').hidden=LOCAL;if(LOCAL){$('env').hidden=false;$('env').textContent=''+t(53)+''}}
+function setTab(n){document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===n)});document.querySelectorAll('.pn').forEach(function(p){p.classList.toggle('on',p.id==='p-'+n)})}
+$('tabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(t)setTab(t.dataset.t)});
+function theme(){var r=document.documentElement,d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);r.setAttribute('data-theme',d?'light':'dark')}
+function initAI(n){if(window.claude&&claude.use){claude.use('sample').then(function(s){sample=s||null;ready=true;badge()}).catch(function(){ready=true;badge()})}else if(n<20){setTimeout(function(){initAI(n+1)},300)}else{ready=true;badge()}}
+if(!LOCAL)initAI(0);badge();
+function classify(t){var n=norm(t);
+ if(has(n,['http','www','اشترك','تابعني','مجانا','اربح','ادخل قناتي','subscribe','follow me','giveaway','abonnez']))return'spam';
+ var neg=has(n,['مزعج','سيء','سيئ','ممل','ضعيف','طويل','لم يعجبني','😡','👎','مقرف','فاشل','bad','boring','terrible','awful','too long','nul','ennuy','trop long','horrible']);
+ if((neg||has(n,['لكن']))&&has(n,['لكن','بس','يحتاج','تحسين'])&&(neg||has(n,['يحتاج','تحسين'])))return'constructive';
+ if(n.indexOf('؟')>-1||n.indexOf('?')>-1||/^(هل|كيف|لماذا|متى|اين|ما |وين|ليش|what|how|why|when|where|comment|pourquoi|quand|est-ce|combien)/.test(n))return'question';
+ if(has(n,['اقترح','ياريت','يا ليت','اتمنى','نصيحة','القادم','جرب','لو تعمل','please make','next video','you should','prochaine','tu devrais','pourrais']))return'suggestion';
+ if(neg)return'negative';
+ if(has(n,['رائع','جميل','ممتاز','احببت','شكرا','تحفة','احلى','ممتع','حلو','❤','😍','👍','🔥','مبدع','great','awesome','love','thanks','amazing','super','génial','genial','merci','bravo','adore','good job']))return has(n,['الطقس'])?'off':has(n,['مش ','ليس','مو ','ماهو','غير ','not ','pas '])?'negative':'positive';
+ return'off'}
+function mk(t,c,s,m,tp){return{t:t,c:c,m:m||(c==='positive'?'pos':c==='negative'||c==='constructive'?'neg':'neu'),tp:tp||[],s:s!=null?s:Math.min(100,SC[c]+(c==='spam'?0:Math.min(10,Math.round(t.length/8))))}}
+function stats(){var cnt={};KEYS.forEach(function(k){cnt[k]=0});data.forEach(function(d){cnt[d.c]++});return cnt}
+function sentiment(){var r={pos:0,neg:0,neu:0};data.forEach(function(d){if(d.c!=='spam'&&d.c!=='off')r[d.m]=(r[d.m]||0)+1});return r}
+function themes(){return THEMES.map(function(w){var k=norm(w).replace(/^ال/,'');return[w,data.filter(function(d){return d.c!=='spam'&&norm(d.t).indexOf(k)>-1}).length]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]})}
+function topicCounts(){var m={};data.forEach(function(d){if(d.c==='spam'||d.c==='off')return;(d.tp||[]).forEach(function(x){x=String(x).trim();if(x)m[x]=(m[x]||0)+1})});var a=Object.keys(m).map(function(k){return[k,m[k]]});return a.length?a.sort(function(x,y){return y[1]-x[1]}):themes()}
+function draw(){var N=data.length;if(!N)return;drawVC();var cnt=stats(),acc=0,parts=[],h='',rel=data.filter(function(d){return d.c!=='spam'&&d.c!=='off'});
+ document.querySelectorAll('.empty').forEach(function(e){e.hidden=true});document.querySelectorAll('.res').forEach(function(e){e.hidden=false});
+ var tc=topicCounts(),avg=rel.length?Math.round(rel.reduce(function(a,d){return a+d.s},0)/rel.length):0;
+ $('kpis').innerHTML=[[N,''+t(54)+''],[Math.round(rel.length/N*100)+'%',''+t(55)+''],[avg,''+t(56)+''],[tc.length?esc(tc[0][0]):'-',''+t(57)+'']].map(function(k){return'<div class="k"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
+ KEYS.forEach(function(k){if(!cnt[k])return;var a=acc/N*100;acc+=cnt[k];parts.push(CATS[k][2]+' '+a+'% '+acc/N*100+'%')});
+ $('donut').style.background='conic-gradient('+parts.join(',')+')';$('tot').innerHTML=N+'<small>'+t(54)+'</small>';
+ KEYS.forEach(function(k){var p=Math.round(cnt[k]/N*100);h+='<div class="lr"><span class="n">'+CATS[k][1]+' '+CATS[k][0]+'</span><span class="bar"><i style="width:'+p+'%;background:'+CATS[k][2]+'"></i></span><span class="p">'+p+'%</span></div>'});
+ $('leg').innerHTML=h;
+ var s=sentiment(),tt=s.pos+s.neg+s.neu;
+ $('sent').innerHTML=tt?'<i style="width:'+s.pos/tt*100+'%;background:#22a06b"></i><i style="width:'+s.neu/tt*100+'%;background:#8b8b85"></i><i style="width:'+s.neg/tt*100+'%;background:#e5484d"></i>':'';
+ $('senttx').textContent=tt?('😍 '+t(58)+''+s.pos+'  |  😐 '+t(59)+''+s.neu+'  |  😠 '+t(60)+''+s.neg):''+t(61)+'';
+ $('themes').innerHTML=tc.length?tc.slice(0,12).map(function(x){return'<span class="chip">'+esc(x[0])+' ('+x[1]+')</span>'}).join(''):'<span class="st">'+t(62)+'</span>';
+ flt='all';$('sq').value='';fl();list();$('ans').hidden=true}
+function fl(){var cnt=stats();$('fl').innerHTML='<button class="chip'+(flt==='all'?' on':'')+'" onclick="setF(\'all\')">'+t(63)+''+data.length+')</button>'+KEYS.filter(function(k){return cnt[k]}).map(function(k){return'<button class="chip'+(flt===k?' on':'')+'" onclick="setF(\''+k+'\')">'+CATS[k][1]+' '+CATS[k][0]+' ('+cnt[k]+')</button>'}).join('')}
+function setF(k){flt=k;fl();list()}
+function list(){var q=norm($('sq').value.trim()),a=data.filter(function(d){return(flt==='all'||d.c===flt)&&(!q||norm(d.t).indexOf(q)>-1)}).sort(function(x,y){return y.s-x.s}).slice(0,120);
+ $('top').innerHTML=a.length?a.map(function(d){return'<div class="c">'+esc(d.t)+'<span class="tag" style="background:'+CATS[d.c][2]+'">'+CATS[d.c][1]+' '+CATS[d.c][0]+'</span><span class="sc" title="'+t(64)+''+d.s+'"><i style="width:'+d.s+'%"></i></span>'+((d.tp||[]).length?' <span class="st">'+d.tp.map(esc).join(''+t(65)+'')+'</span>':'')+'</div>'}).join(''):'<div class="empty">'+t(66)+'</div>'}
+function quickRep(){var cnt=stats(),th=themes(),N=data.length,r=''+t(67)+''+N+''+t(68)+''+(N-cnt.spam-cnt.off)+''+t(69)+''+cnt.spam+''+t(70)+''+cnt.off+''+t(71)+'\n\n'+t(72)+''+cnt.suggestion+''+t(73)+''+cnt.question+''+t(74)+''+cnt.constructive;
+ if(th.length)r+='\n\n'+t(75)+''+th[0][0]+'» ('+th[0][1]+''+t(76)+'';
+ return r+'\n\n'+t(77)+''}
+function quick(){unbundle();var L=lines();if(!L.length){st(''+t(78)+'');return}
+ var rep={};L.forEach(function(t){rep[t]=(rep[t]||0)+1});
+ data=L.map(function(t){return mk(t,rep[t]>2?'spam':classify(t))});draw();$('rep').textContent=quickRep();st(''+t(79)+'');setTab('st')}
+function ctxStr(){var v=vc||{};return 'Video title: "'+$('vtitle').value.trim()+'". Topic: "'+$('topic').value.trim()+'". Creator goal: "'+(v.goal||'')+'". Key terms: '+((v.terms||[]).join(', ')||'-')+'. Creator question to the audience: "'+$('ask').value.trim()+'".'}
+async function videoAI(sig){var T=$('vtitle').value.trim(),D=$('vdesc').value.trim();if(!T&&!D)return null;
+ var r=await sample.json('You are Video AI. Read this YouTube video title and description and return ONLY JSON: {"topic":"one short '+LN()+' sentence naming the video subject","goal":"one short '+LN()+' sentence: what the creator wants from the audience","questions":["every question or call to action the creator addresses to viewers, in '+LN()+'"],"terms":["up to 8 key names or terms (games, products, people) that comments may mention"]}.\nTitle: '+T+'\nDescription: '+D.slice(0,2500),{signal:sig,modelTier:'quick'});
+ return r&&typeof r==='object'&&!Array.isArray(r)?r:null}
+function clsPrompt(ctx,b){return 'You are Comment AI, an expert analyst of Arabic and multilingual YouTube comments. Video context: '+ctx+'\n\nClassify EVERY numbered comment. Fields:\n- c (category), choose the most useful that applies:\n  constructive = specific, actionable criticism (says what is wrong or how to fix it)\n  suggestion = asks for or recommends something (next video, game, topic, change), or answers the creator question\n  question = asks something that needs an answer\n  negative = dislike or complaint with no useful detail\n  positive = praise or thanks with no actionable detail\n  off = not about this video (greetings, chat, random)\n  spam = ads, self-promotion, links, giveaways, bots\n- m = overall tone: pos | neg | neu\n- s = usefulness to the creator, 0-100: spam 0, off 5-15, generic praise 15-35, specific praise 40-60, question 50-75, specific suggestion 70-90, specific constructive criticism 80-100\n- t = 0-2 short '+LN()+' topic tags naming what the comment is about (e.g. "الموسيقى", "المونتاج", a game name); [] if none\nRules: use the video context to decide what is on-topic. Judge meaning, not keywords. Negation flips tone ("مش حلو" is negative). Sarcasm is negative. A comment mixing praise with a specific criticism is constructive.\nExamples:\n"الفيديو جميل لكن الصوت منخفض" -> {"c":"constructive","m":"neu","s":85,"t":["الصوت"]}\n"جرب ريسنغ ٢ الجاي" -> {"c":"suggestion","m":"neu","s":75,"t":["ريسنغ ٢"]}\n"تحفة ❤️" -> {"c":"positive","m":"pos","s":20,"t":[]}\n"ادخل قناتي واربح" -> {"c":"spam","m":"neu","s":0,"t":[]}\nReturn ONLY JSON: {"items":[{"i":0,"c":"...","m":"...","s":0,"t":[]}]} with exactly one item per comment.\n\nComments:\n'+b.map(function(t,i){return i+': '+t.slice(0,220)}).join('\n')}
+function digest(){var cnt=stats(),s=sentiment(),tp=topicCounts().slice(0,8).map(function(x){return x[0]+' ('+x[1]+')'}).join(', ');
+ var best=function(k,n){return data.filter(function(d){return d.c===k}).sort(function(a,b){return b.s-a.s}).slice(0,n).map(function(d){return'- '+d.t.slice(0,200)}).join('\n')||'(none)'};
+ return 'Total comments: '+data.length+'. Counts: '+KEYS.map(function(k){return CATS[k][0]+'='+cnt[k]}).join(', ')+'. Tone: positive='+s.pos+', negative='+s.neg+', neutral='+s.neu+'. Top topics: '+tp+'.\n\nConstructive:\n'+best('constructive',8)+'\n\nSuggestions:\n'+best('suggestion',12)+'\n\nQuestions:\n'+best('question',6)+'\n\nNegative:\n'+best('negative',5)+'\n\nPositive:\n'+best('positive',5)}
+function drawVC(){var c=$('vc');if(!vc){c.hidden=true;return}c.hidden=false;$('vcb').innerHTML='<p><b>'+t(80)+'</b> '+esc(vc.topic||'-')+'</p><p><b>'+t(81)+'</b> '+esc(vc.goal||'-')+'</p>'+((vc.questions||[]).length?'<p><b>'+t(82)+'</b><br>'+vc.questions.map(function(q){return'<span class="chip">'+esc(q)+'</span>'}).join('')+'</p>':'')}
+async function runAI(){var L=lines();if(!L.length){st(''+t(78)+'');return}
+ if(LOCAL){copyC();window.open(AI_URL,'_blank','noopener');return}
+ if(!sample){try{sample=await claude.use('sample')}catch(e){}ready=true;badge()}
+ if(!sample){quick();st(''+t(83)+'');return}
+ var lim=+$('lim').value||0,cut=lim>0&&L.length>lim,stage='video',fails=0,parts=[],res=[],done=0;if(cut)L=L.slice(0,lim);ctl=new AbortController();var sig=ctl.signal;data=[];vc=null;
+var build=function(){data=[];fails=0;parts.forEach(function(p,bi){var it=res[bi];p.forEach(function(t,i){var a=it&&it.find(function(x){return x.i===i});if(!a||!CATS[a.c]){fails++;return data.push(mk(t,classify(t)))}data.push(mk(t,a.c,Math.max(0,Math.min(100,+a.s||SC[a.c])),['pos','neg','neu'].indexOf(a.m)>-1?a.m:null,Array.isArray(a.t)?a.t.slice(0,2):[]))})})};
+ try{
+  st(''+t(84)+'',true);
+  try{var v=await videoAI(sig);if(v){vc=v;if(v.topic)$('topic').value=v.topic;if(!$('ask').value.trim()&&(v.questions||[]).length)$('ask').value=v.questions.join(' | ')}}catch(e){if(e&&(e.code==='not_granted'||e.code==='cancelled'))throw e}
+  stage='comments';var ctx=ctxStr();for(var b=0;b<L.length;b+=BATCH)parts.push(L.slice(b,b+BATCH));
+  st(''+t(85)+''+L.length+''+t(86)+'',true);
+  var next=0,fatal=null;
+  var worker=async function(){while(!fatal){var bi=next++;if(bi>=parts.length)return;var tries=0;
+   while(true){try{var r=await sample.json(clsPrompt(ctx,parts[bi]),{signal:sig});res[bi]=(r&&r.items)||[];break}
+    catch(e){var c=e&&e.code;if(c==='not_granted'||c==='cancelled'){fatal=e;return}
+     if(c==='rate_limited'&&tries++<1){await new Promise(function(ok){setTimeout(ok,10000)});continue}
+     res[bi]=null;break}}
+   done++;st(''+t(87)+''+Math.min(done*BATCH,L.length)+''+t(88)+''+L.length+''+t(86)+'',true)}};
+  await Promise.all([worker(),worker()]);
+  if(fatal)throw fatal;
+  build();
+  draw();drawVC();stage='report';$('rep').textContent=''+t(89)+'';setTab('rp');
+  st(''+t(90)+'',true);
+  await sample('You are Report AI. Write in '+LN()+' a clear, accurate report for a YouTube creator. Use ONLY the figures and comments below and never invent counts. Sections: '+t(124)+' (if it asks which option the audience wants, name the most repeated suggestion with its approximate count) '+t(125)+' (quote 2-3 supporting comments). Plain text only: short lines starting with "-", no markdown symbols like ** or #.\nVideo context: '+ctx+'\n'+digest(),{signal:sig,modelTier:'complex',onText:function(o){$('rep').textContent=o.text}});
+  ctl=null;st(''+t(91)+''+(fails?''+t(92)+''+fails+''+t(93)+'':'')+(cut?''+t(94)+''+lim+''+t(95)+'':''))
+ }catch(e){var code=e&&e.code;ctl=null;
+  if(code==='cancelled'&&stage==='comments'&&done>0){build();draw();drawVC();$('rep').textContent=quickRep();setTab('st');st(''+t(96)+''+Math.min(done*BATCH,L.length)+''+t(97)+'');return}
+  if(stage==='report'&&data.length){$('rep').textContent=(e&&e.text)||quickRep();st(code==='cancelled'?''+t(98)+'':''+t(99)+''+code+''+t(100)+'');return}
+  quick();st(code==='cancelled'?''+t(101)+'':code==='not_granted'?''+t(102)+'':code==='rate_limited'?''+t(103)+'':''+t(104)+''+(code||''+t(105)+'')+''+t(106)+'')}}
+async function askQ(){var q=$('q').value.trim(),el=$('ans');if(!data.length||!q)return;el.hidden=false;
+ if(sample){el.textContent='…';try{var qk=norm(q).split(/[^\u0600-\u06FFa-z0-9]+/).filter(function(w){return w.length>2}).map(function(w){return w.replace(/^ال/,'')}),ns=data.filter(function(d){return d.c!=='spam'}),rl=ns.filter(function(d){return qk.some(function(w){return norm(d.t).indexOf(w)>-1})}).slice(0,120),tp2=ns.slice().sort(function(a,b){return b.s-a.s}).slice(0,130),seen={},sel=[];rl.concat(tp2).forEach(function(d){if(!seen[d.t]){seen[d.t]=1;sel.push(d)}});var all=sel.map(function(d){return'['+CATS[d.c][0]+'] '+d.t.slice(0,200)}).join('\n');
+  await sample('You are Questions AI. Answer in '+LN()+' ONLY from the figures and comments below. If they do not contain the answer, say so. Mention approximate counts from the figures and quote 1-3 short comments. Plain text.\nVideo topic: '+ctxStr()+'\n'+digest()+'\n\nAll comments:\n'+all+'\n\nQuestion: '+q,{onText:function(o){el.textContent=o.text},cache:false});return}catch(e){}}
+ var k=norm(q).split(/[^\u0600-\u06FFa-z0-9]+/).filter(function(w){return w.length>2}).map(function(w){return w.replace(/^ال/,'')});
+ var m=data.filter(function(d){return d.c!=='spam'&&k.some(function(w){return norm(d.t).indexOf(w)>-1})});
+ el.textContent=m.length?''+t(107)+''+m.length+''+t(108)+'\n'+m.slice(0,4).map(function(d){return'- '+d.t}).join('\n'):''+t(109)+''}
+function bundle(){return '#COMMENTMIND\nTITLE: '+$('vtitle').value.replace(/\n/g,' ')+'\nDESC: '+$('vdesc').value.replace(/\n/g,' ↵ ')+'\n---\n'+$('cm').value}
+function copyC(){var t=bundle();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){st(LOCAL?''+t(110)+'':''+t(111)+'')}).catch(function(){st(''+t(112)+'')})}
+async function pasteRun(){try{var t=await navigator.clipboard.readText();if(!t||t.indexOf('#COMMENTMIND')!==0){st(''+t(113)+'');return}$('cm').value=t;parseBundle();runAI()}catch(e){st(''+t(114)+'')}}
+function parseBundle(){var v=$('cm').value;if(v.indexOf('#COMMENTMIND')!==0)return;var p=v.split('\n---\n');p[0].split('\n').forEach(function(l){if(l.indexOf('TITLE: ')===0)$('vtitle').value=l.slice(7);if(l.indexOf('DESC: ')===0)$('vdesc').value=l.slice(6).replace(/ ↵ /g,'\n')});$('cm').value=p.slice(1).join('\n---\n');st(''+t(115)+'')}
+$('cm').addEventListener('input',parseBundle);
+function vid(u){var m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null}
+async function fetchVideo(){var id=vid($('url').value.trim());if(!id){st(''+t(116)+'');return}
+ st(''+t(117)+'',true);
+ try{var r=await fetch('/api/analyze?v='+id+'&ask='+encodeURIComponent($('ask').value));var d=await r.json();if(!r.ok)throw{srv:String(d.error||r.status).slice(0,400)};
+  $('vtitle').value=d.title||'';$('vdesc').value=(d.description||'').slice(0,1500);$('vtitle').value=d.title||'';$('vdesc').value=d.description||'';$('cm').value=d.items.map(function(x){return x.t}).join('\n');
+  data=d.items.map(function(x){var c=CATS[x.c]?x.c:classify(x.t);return mk(x.t,c,x.s)});draw();
+  $('rep').textContent=d.report?d.report.answer+'\n\n'+d.report.why:quickRep();
+  st(''+t(118)+''+d.items.length+''+t(119)+''+(d.report?'':''+t(120)+''))
+ }catch(e){st(e&&e.srv?''+t(121)+''+e.srv:''+t(122)+'')}}
+
+function applyStatic(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,ls=[];while(n=w.nextNode())ls.push(n);
+ ls.forEach(function(n){var pt=n.parentNode.tagName;if(pt==='TEXTAREA'||pt==='SCRIPT')return;
+  if(n.__i==null){var k=AR2I[n.nodeValue.trim()];if(k==null)return;n.__i=k;n.__p=n.nodeValue.match(/^\s*/)[0]}
+  n.nodeValue=n.__p+t(n.__i)});
+ document.querySelectorAll('[placeholder],[title]').forEach(function(e){['placeholder','title'].forEach(function(a){var v=e.getAttribute(a);if(v==null)return;if(e['__'+a]==null){var k=AR2I[v];if(k==null)return;e['__'+a]=k}e.setAttribute(a,t(e['__'+a]))})})}
+function setLang(l){LG=Math.max(0,LANGS.indexOf(l));document.documentElement.lang=LANGS[LG];document.documentElement.dir=LG?'ltr':'rtl';try{localStorage.setItem('cm_lang',LANGS[LG])}catch(e){}
+ $('lang').value=LANGS[LG];KEYS.forEach(function(k){CATS[k][0]=t(AR2I[CATAR[k]])});applyStatic();badge();if(data.length){draw();drawVC()}}
+KEYS.forEach(function(k){CATAR[k]=CATS[k][0]});
+var svl=null;try{svl=localStorage.getItem('cm_lang')}catch(e){}
+setLang(LANGS.indexOf(svl)>-1?svl:'ar');
+</script>
+</body>
+</html>
