@@ -1,1 +1,2 @@
-window.CM_CONFIG = { ytKey: "AIzaSyATEkPYRlFh57ptCBXZ-awVqsutKz-kvEQ", maxComments: 2000 };
+
+window.CM_CONFIG = { ytKey: "AIzaSyATEkPYRlFh57ptCBXZ-awVqsutKz-kvEQ", aiUrl: "https://commentmind.onrender.com", maxComments: 2000 };
